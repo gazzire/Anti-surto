@@ -213,6 +213,6 @@ Mecanismos estudados e suas fontes, com a licença conferida no repositório de 
 - Desenho de estados com parada para decisão humana: langchain-ai/langgraph, licença MIT.
 - Lição de que tom confiante não é prova: NellInc/sottovoce, licença MIT.
 
-Licença deste robô: código próprio do dono, ainda sem publicação. Publicação é decisão do dono.
+Licença deste robô: MIT, código próprio do dono. Publicado no PyPI como anti-surto, instalável com pip install anti-surto.
 
 Decisão do dono em 21/12/2026 às 13h29: caso novo na biblioteca de erros entra automático a cada fuga segurada, com data, hora e origem registradas em cada registro. A opção --sem-biblioteca desliga o registro numa conferência. Proposta de regra nova continua esperando a decisão do dono e nunca altera o regras.json sozinha.

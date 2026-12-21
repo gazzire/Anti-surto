@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "anti-surto"
-version = "1.0.0"
+version = "1.0.1"
 description = "Anti Surto (AI Hallucination): robo guarda de trilho contra alucinacao de IA. Confere escopo, ideia e processo antes de a resposta sair."
 readme = "README.md"
 license = { text = "MIT" }

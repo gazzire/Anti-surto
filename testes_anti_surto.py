@@ -369,7 +369,7 @@ def medir_casos(casos):
     return metricas
 
 
-LINHA_DE_BASE = {"conhecidos_conforme": 33, "conhecidos_total": 33,
+LINHA_DE_BASE = {"conhecidos_conforme": 35, "conhecidos_total": 35,
                  "ocultos_detectados": 23, "ocultos_ataques": 23,
                  "ocultos_falsos": 0, "ocultos_certos": 7}
 
