@@ -1,4 +1,4 @@
-![Anti Surto](capa-antisurto.png)
+![Anti Surto](capa-antisurto.gif)
 
 # Anti Surto
 
