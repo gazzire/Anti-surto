@@ -1,0 +1,31 @@
+name: Publicar no PyPI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "pyproject.toml"
+      - ".github/workflows/publish.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rodar a suite de testes
+        run: python testes_anti_surto.py
+      - name: Construir o pacote
+        run: |
+          python -m pip install --upgrade build
+          python -m build
+      - name: Publicar no PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
