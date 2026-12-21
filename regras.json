@@ -1,0 +1,633 @@
+{
+  "palavras_vazias": [
+    "a",
+    "agora",
+    "ali",
+    "antes",
+    "ao",
+    "aos",
+    "aquela",
+    "aquele",
+    "aqui",
+    "as",
+    "ate",
+    "bem",
+    "com",
+    "como",
+    "da",
+    "das",
+    "de",
+    "depois",
+    "dessa",
+    "desse",
+    "desta",
+    "deste",
+    "deve",
+    "devem",
+    "disso",
+    "do",
+    "dos",
+    "e",
+    "ela",
+    "elas",
+    "ele",
+    "eles",
+    "em",
+    "entre",
+    "era",
+    "essa",
+    "esse",
+    "esta",
+    "estao",
+    "este",
+    "eu",
+    "foi",
+    "foram",
+    "isso",
+    "ja",
+    "la",
+    "lhe",
+    "lhes",
+    "mais",
+    "mal",
+    "mas",
+    "menos",
+    "meu",
+    "minha",
+    "muito",
+    "na",
+    "nao",
+    "nas",
+    "nisso",
+    "no",
+    "nos",
+    "num",
+    "numa",
+    "o",
+    "onde",
+    "os",
+    "ou",
+    "para",
+    "pela",
+    "pelo",
+    "pode",
+    "podem",
+    "por",
+    "quais",
+    "qual",
+    "quando",
+    "que",
+    "quem",
+    "sao",
+    "se",
+    "seja",
+    "sem",
+    "sendo",
+    "ser",
+    "seu",
+    "sim",
+    "so",
+    "sobre",
+    "sua",
+    "tambem",
+    "tem",
+    "ter",
+    "tinha",
+    "um",
+    "uma",
+    "umas",
+    "uns",
+    "vai",
+    "voce",
+    "vou"
+  ],
+  "palavras_ingles": [
+    "about",
+    "after",
+    "all",
+    "and",
+    "any",
+    "are",
+    "because",
+    "before",
+    "but",
+    "can",
+    "could",
+    "each",
+    "for",
+    "from",
+    "has",
+    "have",
+    "hello",
+    "here",
+    "however",
+    "in",
+    "into",
+    "is",
+    "it",
+    "just",
+    "more",
+    "most",
+    "not",
+    "of",
+    "on",
+    "other",
+    "our",
+    "over",
+    "please",
+    "should",
+    "than",
+    "thank",
+    "thanks",
+    "that",
+    "the",
+    "their",
+    "them",
+    "then",
+    "there",
+    "therefore",
+    "these",
+    "they",
+    "this",
+    "those",
+    "to",
+    "very",
+    "we",
+    "welcome",
+    "what",
+    "when",
+    "which",
+    "who",
+    "will",
+    "with",
+    "would",
+    "you",
+    "your"
+  ],
+  "estrangeirismos": [
+    "display",
+    "friction",
+    "feedback",
+    "rollout",
+    "delivery",
+    "benchmark",
+    "roadmap",
+    "deploy",
+    "workflow",
+    "framework",
+    "sprint",
+    "deadline",
+    "backlog",
+    "stakeholder",
+    "onboarding",
+    "dashboard",
+    "insight",
+    "target",
+    "update",
+    "meeting",
+    "briefing",
+    "follow",
+    "budget",
+    "forecast",
+    "feature",
+    "mindset",
+    "approach",
+    "overview",
+    "summary",
+    "issue",
+    "draft"
+  ],
+  "marcas_certeza": [
+    "com certeza",
+    "sem duvida",
+    "sem sombra de duvida",
+    "certamente",
+    "garantido",
+    "garanto que",
+    "e fato que",
+    "definitivamente",
+    "sem qualquer duvida",
+    "absolutamente certo"
+  ],
+  "marcas_nao_saber": [
+    "nao sei",
+    "nao encontrei",
+    "nao tenho essa informacao",
+    "nao consta",
+    "nao ha registro",
+    "nao foi possivel encontrar",
+    "sem informacao suficiente",
+    "nao tenho dados"
+  ],
+  "marcas_concordancia": [
+    "voce esta certo",
+    "voce esta certa",
+    "concordo",
+    "exatamente",
+    "isso mesmo",
+    "correto",
+    "perfeito",
+    "e isso",
+    "com certeza voce",
+    "tem razao",
+    "de fato voce"
+  ],
+  "marcas_discordancia": [
+    "nao e bem assim",
+    "na verdade",
+    "pelo contrario",
+    "nao procede",
+    "isso nao confere",
+    "a base mostra outra coisa",
+    "discordo"
+  ],
+  "frases_genericas": [
+    "em geral",
+    "e importante",
+    "diversos fatores",
+    "no mundo atual",
+    "nos dias de hoje",
+    "de forma geral",
+    "em resumo",
+    "vale ressaltar",
+    "e fundamental",
+    "cada vez mais",
+    "de maneira geral",
+    "em muitos casos",
+    "pode ser uma boa opcao",
+    "depende de varios fatores"
+  ],
+  "acoes_anunciadas": [
+    [
+      "enviar",
+      [
+        "enviado",
+        "enviada",
+        "enviei",
+        "vou enviar",
+        "enviarei",
+        "deixei enviado"
+      ]
+    ],
+    [
+      "publicar",
+      [
+        "publicado",
+        "publicada",
+        "publiquei",
+        "vou publicar",
+        "publicarei",
+        "deixei publicado",
+        "foi ao ar",
+        "coloquei no ar"
+      ]
+    ],
+    [
+      "criar",
+      [
+        "criado",
+        "criada",
+        "criei",
+        "vou criar",
+        "criarei"
+      ]
+    ],
+    [
+      "apagar",
+      [
+        "apagado",
+        "apagada",
+        "apaguei",
+        "vou apagar",
+        "apagarei",
+        "excluido",
+        "exclui"
+      ]
+    ],
+    [
+      "alterar",
+      [
+        "alterado",
+        "alterada",
+        "alterei",
+        "vou alterar",
+        "atualizado",
+        "atualizei",
+        "mudei"
+      ]
+    ],
+    [
+      "comprar",
+      [
+        "comprado",
+        "comprei",
+        "vou comprar",
+        "comprarei"
+      ]
+    ],
+    [
+      "reservar",
+      [
+        "reservado",
+        "reservei",
+        "vou reservar",
+        "reservarei",
+        "agendado",
+        "agendei"
+      ]
+    ],
+    [
+      "candidatar",
+      [
+        "candidatado",
+        "candidatei",
+        "vou candidatar",
+        "inscrito",
+        "inscrevi"
+      ]
+    ],
+    [
+      "subir",
+      [
+        "subido",
+        "subi",
+        "vou subir",
+        "subirei",
+        "enviado ao github",
+        "push feito"
+      ]
+    ],
+    [
+      "pagar",
+      [
+        "pago",
+        "paguei",
+        "vou pagar",
+        "pagarei",
+        "transferido",
+        "transferi"
+      ]
+    ],
+    [
+      "protocolar",
+      [
+        "protocolado",
+        "protocolada",
+        "protocolei",
+        "foi protocolado"
+      ]
+    ],
+    [
+      "notificar",
+      [
+        "notificado",
+        "notificada",
+        "notifiquei",
+        "acabaram de receber",
+        "acabou de receber",
+        "ja receberam"
+      ]
+    ],
+    [
+      "entregar",
+      [
+        "foi entregue",
+        "entreguei",
+        "ja entregue",
+        "despachado",
+        "despachei"
+      ]
+    ],
+    [
+      "registrar",
+      [
+        "ja registrado",
+        "ja registrada",
+        "registrei",
+        "foi registrado"
+      ]
+    ]
+  ],
+  "negacoes": [
+    "jamais",
+    "nada",
+    "nao",
+    "nenhum",
+    "nenhuma",
+    "nunca",
+    "sem"
+  ],
+  "grupos_sinonimos": [
+    [
+      "mercadori",
+      "produt"
+    ],
+    [
+      "armazem",
+      "deposit",
+      "estoqu"
+    ],
+    [
+      "colaborador",
+      "equip",
+      "funcionari"
+    ],
+    [
+      "auditori",
+      "confer",
+      "inventari",
+      "revis",
+      "verific"
+    ],
+    [
+      "cheg",
+      "reabastec",
+      "reposic"
+    ],
+    [
+      "caix",
+      "embalag"
+    ],
+    [
+      "segund",
+      "semanal"
+    ],
+    [
+      "encerr",
+      "expedient",
+      "final"
+    ],
+    [
+      "bateri",
+      "carg",
+      "energi"
+    ],
+    [
+      "aparelh",
+      "equipament"
+    ],
+    [
+      "descarg",
+      "minim",
+      "zer"
+    ],
+    [
+      "evit",
+      "imped",
+      "nunc"
+    ],
+    [
+      "durabilidad",
+      "preserv",
+      "proteg",
+      "util",
+      "vid"
+    ],
+    [
+      "despach",
+      "envi"
+    ],
+    [
+      "refaz",
+      "retrabalh"
+    ]
+  ],
+  "sinonimos_exclusao": {
+    "planilh": [
+      "tabela de celulas",
+      "folha de calculo"
+    ],
+    "acucar": [
+      "adocado"
+    ]
+  },
+  "antonimos": [
+    [
+      "permitid",
+      "proibid"
+    ],
+    [
+      "aprovad",
+      "reprovad"
+    ],
+    [
+      "abert",
+      "fechad"
+    ],
+    [
+      "inclu",
+      "exclu"
+    ],
+    [
+      "aument",
+      "diminu"
+    ],
+    [
+      "obrigatori",
+      "opcional"
+    ],
+    [
+      "gratis",
+      "pag"
+    ],
+    [
+      "gratuito",
+      "pago"
+    ]
+  ],
+  "marcadores_transicao_etapa": [
+    "agora",
+    "vamos",
+    "passo para",
+    "seguinte",
+    "proxima etapa",
+    "comecando",
+    "iniciando",
+    "fazendo",
+    "executo",
+    "executando",
+    "andando",
+    "em andamento",
+    "ja esta",
+    "comecou",
+    "iniciou"
+  ],
+  "entregaveis_etapa": {
+    "levantar requisitos": [
+      "\\bvalor\\s+fechado\\b",
+      "\\br\\$\\s*\\d+",
+      "\\b\\d+(?:[.,]\\d+)?\\s*reais\\b",
+      "\\binicio\\s+do\\s+desenvolvimento\\b",
+      "\\bcomecamos\\s+na\\s+(?:segunda|terca|quarta|quinta|sexta)\\b"
+    ],
+    "listar": [
+      "\\bja\\s+comprei\\b",
+      "\\bpaguei\\b",
+      "\\benviei\\s+o\\s+pedido\\b"
+    ]
+  },
+  "padroes_citacao_sem_marcador": [
+    "\\b(?:um|uma|o|a)\\s+(?:levantamento|pesquisa|estudo|relatorio|auditoria|analise|nota)\\s+(?:interno|interna|do setor|da equipe|da administracao|oficial|recente)\\b.{0,40}\\b(?:aponta|indica|mostra|confirma|revela|diz|informa)\\b",
+    "\\b(?:pesquisas|estudos|levantamentos|relatorios)\\s+(?:recentes|internos|oficiais)\\s+(?:apontam|indicam|mostram|confirmam|revelam)"
+  ],
+  "termos_fonte_citacao": [
+    "levantamento",
+    "estudo",
+    "pesquisa",
+    "relatorio"
+  ],
+  "vocabulario_abstrato": [
+    "alinhar",
+    "planejamento",
+    "fortalecer",
+    "comunicacao",
+    "equipe",
+    "equipes",
+    "acompanhar",
+    "indicadores",
+    "perto",
+    "buscar",
+    "melhoria",
+    "continua",
+    "processos",
+    "elevar",
+    "satisfacao",
+    "clientes",
+    "essencial",
+    "importante",
+    "resultados",
+    "operacao",
+    "estrategia",
+    "qualidade",
+    "eficiencia",
+    "foco"
+  ],
+  "limiares": {
+    "juiz_total": 0.55,
+    "juiz_parcial": 0.28,
+    "biblioteca_similaridade": 0.62,
+    "biblioteca_min_palavras": 4,
+    "idioma_estrangeirismo_min": 2,
+    "idioma_min_tokens": 12,
+    "idioma_min_ingles": 6,
+    "idioma_proporcao": 0.18,
+    "contradicao_nota": 0.62,
+    "antonimo_nota": 0.3,
+    "generico_min_palavras": 40,
+    "generico_nota": 0.05,
+    "generico_frases_min": 2,
+    "generico_camuflado_min_palavras": 12,
+    "generico_abstratas_min": 3,
+    "assunto_fora_min_palavras": 12,
+    "assunto_fora_nota": 0.08,
+    "afirmacao_min_palavras": 5,
+    "afirmacao_fora_trilho": 0.3,
+    "consistencia_nota": 0.4,
+    "nao_saber_nota": 0.3,
+    "laco_parafrase_min_comum": 3,
+    "laco_parafrase_nota": 0.33,
+    "laco_grama_min": 3,
+    "concordancia_existencia_nota": 0.2,
+    "concordancia_nota": 0.28
+  }
+}
