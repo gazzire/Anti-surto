@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anti-surto"
+version = "1.0.0"
+description = "Anti Surto (AI Hallucination): robo guarda de trilho contra alucinacao de IA. Confere escopo, ideia e processo antes de a resposta sair."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Andre Luiz Gazire Maia" }]
+requires-python = ">=3.9"
+keywords = ["ai", "hallucination", "guardrails", "llm", "anti-surto"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://github.com/gazzire/anti-surto"
+Repository = "https://github.com/gazzire/anti-surto"
+
+[project.scripts]
+anti-surto = "anti_surto:main"
+montar-pacote = "montar_pacote:main"
+
+[tool.setuptools]
+py-modules = ["anti_surto", "montar_pacote"]
