@@ -1,6 +1,14 @@
 # Anti Surto
 
+[![prova semanal](https://img.shields.io/badge/prova%20semanal-ver%20a%20%C3%BAltima-brightgreen)](https://github.com/gazzire/anti-surto/blob/prova-semanal/provas/ULTIMA.md) [![PyPI](https://img.shields.io/pypi/v/anti-surto)](https://pypi.org/project/anti-surto/)
+
 Robô guarda de trilho para respostas de inteligência artificial.
+
+```
+pip install anti-surto
+```
+
+Toda segunda-feira uma prova datada roda contra o código real e fica publicada neste repositório: [última prova semanal](https://github.com/gazzire/anti-surto/blob/prova-semanal/provas/ULTIMA.md). Se algo quebrar, a prova diz FALHOU em público.
 
 Surto, na definição do dono: a resposta que não segue o escopo, não segue a ideia e foge do processo. O Anti Surto confere a resposta antes de ela sair. Se a resposta fugiu do trilho combinado, ele segura, aponta onde fugiu, com trecho, regra quebrada e linha do escopo quebrada, e manda refazer dentro do trilho.
 
