@@ -168,14 +168,14 @@ Cada conferência grava uma linha no registro, sem dado pessoal: hora, resultado
 - regras.json: os dados das regras, listas e limiares, com os mesmos valores como padrão no código.
 - testes_anti_surto.py: a suíte de testes, com placar por classe de caso e trava de regressão.
 - ARQUITETURA-4-BLOCOS.md: o relatório dos 4 blocos da arquitetura, com prova e números antes e depois.
-- casos.json: banco de casos conhecidos com 33 casos: 21 casos sintéticos e 12 casos reais da biblioteca de erros inicial, com fugas reais, respostas certas e não saber válido.
+- casos.json: banco de casos conhecidos com 35 casos: 21 casos sintéticos, 12 casos reais da biblioteca de erros inicial e 2 casos reais de 21/12/2026, com fugas reais, respostas certas e não saber válido.
 - biblioteca-de-erros-inicial.md e biblioteca-de-erros-inicial.json: o banco inicial de casos reais, com a origem de cada caso. Os 12 casos entraram no banco conhecido em 21/12/2026 e os padrões das fugas foram registrados na biblioteca de erros.
 - casos_ocultos.json: conjunto oculto com 30 casos: 15 casos da construção e 15 casos do ataque do Gemini (11 ataques e 4 armadilhas de resposta certa), separado do banco conhecido, medido com denominador.
 - ATAQUE-GEMINI.md: o relatório da rodada de ataque do Gemini, com o veredito de cada buraco, o destino de cada validador extra e os números antes e depois.
 - exemplos/: pacotes de demonstração: resposta em surto segurada, resposta certa aprovada e não saber válido.
 - ENGENHARIA-REVERSA.md: o relatório completo da engenharia reversa dos aplicativos do GitHub.
 - caixa-gemini-anti-surto.md: a caixa de ataque para a rodada de confrontação com outra inteligência.
-- biblioteca_erros.jsonl: criado ao registrar fugas com a opção --registrar. Tem 26 registros: 11 dos casos reais iniciais e 15 dos padrões das fugas do ataque do Gemini.
+- biblioteca_erros.jsonl: criado ao registrar fugas com a opção --registrar. Tem 28 registros: 11 dos casos reais iniciais, 15 dos padrões das fugas do ataque do Gemini e 2 dos casos reais de 21/12/2026.
 - anti_surto_registro.jsonl: criado a cada conferência, sem dado pessoal.
 
 ## Limites declarados
