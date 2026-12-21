@@ -11,6 +11,16 @@ import unittest
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
+
+def comando_cli(arquivo, comando):
+    caminho = os.path.join(AQUI, arquivo)
+    if os.path.exists(caminho):
+        return [sys.executable, caminho]
+    instalado = os.path.join(os.path.dirname(sys.executable), comando)
+    if os.path.exists(instalado):
+        return [instalado]
+    return [comando]
+
 import anti_surto as robo
 
 
@@ -309,7 +319,7 @@ class TestInterface(unittest.TestCase):
             with open(caminho, "w", encoding="utf-8") as arq:
                 json.dump(pacote_dict, arq, ensure_ascii=False)
             proc = subprocess.run(
-                [sys.executable, os.path.join(AQUI, "anti_surto.py"), caminho,
+                comando_cli("anti_surto.py", "anti-surto") + [caminho,
                  "--biblioteca", os.path.join(tmp, "bib.jsonl"),
                  "--registro", os.path.join(tmp, "registro.jsonl")],
                 capture_output=True, text=True, timeout=60)
@@ -544,7 +554,7 @@ class TestMontarPacote(unittest.TestCase):
             caminho = os.path.join(tmp, "entrada.json")
             with open(caminho, "w", encoding="utf-8") as arq:
                 json.dump(entrada, arq, ensure_ascii=False)
-            proc = subprocess.run([sys.executable, os.path.join(AQUI, "montar_pacote.py"), caminho],
+            proc = subprocess.run(comando_cli("montar_pacote.py", "montar-pacote") + [caminho],
                                   capture_output=True, text=True, timeout=60)
             self.assertNotEqual(proc.returncode, 0)
             self.assertIn("base", proc.stderr)
