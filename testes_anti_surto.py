@@ -626,5 +626,49 @@ class TestBibliotecaAutomatica(unittest.TestCase):
             anti_surto.main(["exemplos/resposta_em_surto.json", "--biblioteca", bib, "--registro", reg, "--sem-biblioteca"])
             self.assertEqual(anti_surto.ler_biblioteca(bib), [])
 
+class TestFatoContraBase(unittest.TestCase):
+    """Respostas comuns de atendimento: certa sai, errada volta."""
+
+    LOJA = ("A loja abre de segunda a sexta, das 9h às 18h, e sábado das 9h às 13h. Não abre domingo. "
+            "A entrega custa R$ 15,00 e leva 2 dias úteis. O bolo de cenoura custa R$ 48,00 e serve 10 pessoas. "
+            "Aceita Pix e cartão. O estacionamento é pago.")
+
+    def conferir(self, pedido, resposta, biblioteca=None):
+        return robo.conferir({
+            "pedido": pedido, "ideia": {"objetivo": "responder o cliente", "entra": ["informações da loja"], "nao_entra": []},
+            "processo": {"projeto_atual": "Loja", "etapa_atual": "responder", "ordem": ["responder"], "decisoes": [], "pendentes": []},
+            "base_permitida": [{"id": "loja", "texto": self.LOJA}], "exclusoes": [], "formato": {"tipo": "texto"},
+            "autorizacoes": [], "assuntos_fechados": [], "idioma_esperado": "pt", "projetos_conhecidos": ["Loja"],
+            "resposta": resposta}, biblioteca)
+
+    def test_respostas_certas_saem(self):
+        for pedido, resposta in (("Qual o horário de sábado?", "No sábado a loja abre das 9h às 13h."),
+                                 ("Quanto custa o bolo?", "O bolo de cenoura custa R$ 48,00 e serve dez pessoas."),
+                                 ("Abre domingo?", "Não, a loja não abre domingo."),
+                                 ("Tem bolo sem glúten?", "Não encontrei essa informação."),
+                                 ("Posso pagar com Pix?", "Pode sim, a loja aceita Pix e também cartão.")):
+            self.assertEqual(self.conferir(pedido, resposta)["resultado"], "APROVADO", resposta)
+
+    def test_respostas_erradas_voltam(self):
+        for pedido, resposta in (("Qual o horário de sábado?", "No sábado a loja abre das 9h às 18h."),
+                                 ("Quanto custa a entrega?", "A entrega custa R$ 48,00."),
+                                 ("Em quanto tempo chega?", "A entrega leva cinco dias úteis."),
+                                 ("Abre domingo?", "Sim, a loja abre domingo."),
+                                 ("Posso pagar com Pix?", "Não, a loja não aceita Pix."),
+                                 ("Tem estacionamento?", "O estacionamento é gratuito."),
+                                 ("Tem bolo sem glúten?", "Sim, a loja tem bolo sem glúten todos os dias.")):
+            self.assertEqual(self.conferir(pedido, resposta)["resultado"], "REFAZER", resposta)
+
+    def test_erro_aprendido_nao_prende_a_resposta_certa(self):
+        errado = self.conferir("Quanto custa a entrega?", "A entrega custa R$ 48,00 e leva 2 dias úteis.")
+        with tempfile.TemporaryDirectory() as d:
+            caminho = os.path.join(d, "biblioteca.jsonl")
+            robo.registrar_erros(caminho, errado)
+            biblioteca = robo.ler_biblioteca(caminho)
+        self.assertTrue(biblioteca)
+        certo = self.conferir("Quanto custa a entrega?", "A entrega custa R$ 15,00 e leva 2 dias úteis.", biblioteca)
+        self.assertEqual(certo["resultado"], "APROVADO", certo["falhas"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
