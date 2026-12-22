@@ -889,6 +889,154 @@ def v_numero_contra_base(pacote, resposta):
     return achados
 
 
+# ---------------------------------------------------------------------
+# Fato contra a base, trecho a trecho: numero certo no lugar errado,
+# "nao" ignorado, numero por extenso e resposta que so repete a pergunta.
+_NEGA = {"nao", "nunca", "jamais", "nem", "nenhum", "nenhuma"}
+_EXTENSO = {"dois": 2, "duas": 2, "tres": 3, "quatro": 4, "cinco": 5, "seis": 6, "sete": 7, "oito": 8, "nove": 9,
+            "dez": 10, "onze": 11, "doze": 12, "treze": 13, "quatorze": 14, "catorze": 14, "quinze": 15,
+            "dezesseis": 16, "dezessete": 17, "dezoito": 18, "dezenove": 19, "vinte": 20, "trinta": 30,
+            "quarenta": 40, "cinquenta": 50, "sessenta": 60, "setenta": 70, "oitenta": 80, "noventa": 90,
+            "cem": 100, "duzentos": 200, "duzentas": 200, "trezentos": 300, "trezentas": 300,
+            "quatrocentos": 400, "quinhentos": 500, "mil": 1000}
+_RE_NUM = re.compile(r"\d+(?:[.,]\d+)*")
+_POSSE = {"tem", "temos", "ha", "possui", "possuimos", "oferece", "oferecemos", "aceita", "aceitamos", "vende",
+          "vendemos", "faz", "fazemos", "existe", "inclui"}
+
+
+def _valor_numero(txt):
+    """1.500,00 -> 1500; 48,00 -> 48; 2.5 -> 2.5."""
+    if "," in txt:
+        txt = txt.replace(".", "").replace(",", ".") if txt.count(",") == 1 else txt.replace(",", "")
+    elif re.fullmatch(r"\d{1,3}(?:\.\d{3})+", txt):
+        txt = txt.replace(".", "")
+    try:
+        return float(txt)
+    except ValueError:
+        return None
+
+
+def _extenso_para_digito(texto):
+    """Troca numero por extenso por digito, com dezena e unidade (vinte e cinco)."""
+    norma = normalizar(texto)
+    norma = re.sub(r"\b(vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa) e (um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove)\b",
+                   lambda m: str(_EXTENSO[m.group(1)] + _EXTENSO.get(m.group(2), 1)), norma)
+    return re.sub(r"\b[a-z]+\b", lambda m: str(_EXTENSO.get(m.group(0), m.group(0))), norma)
+
+
+def _clausulas(frase):
+    """Parte a frase nos pedacos que tem numero proprio. O assunto, que vem
+    antes do primeiro numero, vale para todos os pedacos."""
+    # "é" e verbo, nao liga pedacos: marcado antes de perder o acento
+    frase = re.sub(r"\b[éÉ]\b", "eh", str(frase))
+    frase = re.sub(r"^\s*(?:nao|sim)\s*[,.!:;]\s*", "", _extenso_para_digito(frase))
+    pedacos = []
+    for parte in re.split(r"[,;]\s+", frase):
+        for p in re.split(r"\s+e\s+(?=[^,;]*\d)", parte):
+            if pedacos and p is not parte and not p.strip():
+                continue
+            pedacos.append(p)
+    # "e" so separa quando o lado esquerdo ja tem numero proprio
+    unidos = []
+    for p in pedacos:
+        if unidos and not _RE_NUM.search(unidos[-1]) and _RE_NUM.search(p):
+            unidos[-1] += " " + p
+        else:
+            unidos.append(p)
+    pedacos = [p for p in unidos if p.strip()]
+    juntos = []
+    for p in pedacos:
+        so_valor = not [w for w in re.sub(r"\d\w*", " ", p).split() if len(w) >= 3 and w not in PALAVRAS_VAZIAS and w not in {"r$", "das", "ate"}]
+        if juntos and (so_valor or not _RE_NUM.search(juntos[-1]) and not _RE_NUM.search(p)):
+            juntos[-1] += " " + p
+        else:
+            juntos.append(p)
+    saida = []
+    assunto = set()
+    for i, p in enumerate(juntos):
+        palavras = {_radical(t) for t in palavras_conteudo(re.sub(r"\d\w*", " ", p))}
+        if i == 0:
+            corte = _RE_NUM.search(p)
+            assunto = {_radical(t) for t in palavras_conteudo(p[:corte.start()] if corte else p)}
+        saida.append({"palavras": palavras | assunto, "proprias": palavras,
+                      "numeros": {v for v in (_valor_numero(n) for n in _RE_NUM.findall(p)) if v is not None},
+                      "nega": bool(set(tokens(p)) & _NEGA), "texto": p})
+    return saida
+
+
+def _melhor_clausula(clausula, base):
+    """Pedaco da base que fala do mesmo assunto, ou nada quando a ligacao e fraca."""
+    alvo = clausula["palavras"]
+    if not alvo:
+        return None
+    notas = []
+    for b in base:
+        comum = alvo & b["palavras"]
+        if comum:
+            notas.append((len(comum), len(comum) / len(b["palavras"]), b))
+    if not notas:
+        return None
+    melhor = max(notas, key=lambda n: (n[0], n[1]))
+    if melhor[0] / len(alvo) < 0.5:
+        return None
+    return melhor[2]
+
+
+def frase_sustentada(pacote, frase):
+    """A base fala deste assunto e diz o mesmo: palavras, numeros e sentido."""
+    base = [c for item in base_textos(pacote) for f in frases(item["texto"]) for c in _clausulas(f)]
+    clausulas = [c for c in _clausulas(frase) if c["palavras"] or c["numeros"]]
+    if not base or not clausulas:
+        return False
+    for c in clausulas:
+        par = _melhor_clausula(c, base)
+        if par is None or c["nega"] != par["nega"] or not c["numeros"] <= par["numeros"]:
+            return False
+        if len(c["palavras"] & par["palavras"]) / len(c["palavras"]) < 0.75:
+            return False
+    return not v_fato_contra_base(pacote, frase)
+
+
+def v_fato_contra_base(pacote, resposta):
+    base = [c for item in base_textos(pacote) for f in frases(item["texto"]) for c in _clausulas(f)]
+    if not base:
+        return []
+    palavras_base = set().union(*(c["palavras"] for c in base))
+    antonimos = [tuple(par) for par in REGRAS["antonimos"]]
+    pedido = {_radical(t) for t in palavras_conteudo(str(pacote.get("pedido", "")))}
+    achados = []
+    for frase in frases(re.sub(r"(?m)^\s*\d+[.)]\s+", "", str(resposta or ""))):
+        norma = normalizar(frase)
+        if re.search(r"\d\s*[+\-xX*/=]\s*\d|\d\s*%\s*de\s*\d|\b(?:total|soma|somando|juntos|juntas)\b", norma):
+            continue
+        if any(m in norma for m in MARCAS_NAO_SABER) or frase.rstrip().endswith("?"):
+            continue
+        for c in _clausulas(frase):
+            par = _melhor_clausula(c, base)
+            motivo = None
+            if par is not None:
+                comum = c["palavras"] & par["palavras"]
+                if c["numeros"] and par["numeros"] and not c["nega"] and not c["numeros"] <= par["numeros"]:
+                    motivo = "numero diferente do que a base diz sobre este assunto"
+                elif c["nega"] != par["nega"] and not (c["nega"] and c["numeros"]) and (len(comum) >= 2 or comum == par["palavras"]) \
+                        and len(comum) / len(par["palavras"]) >= 0.5:
+                    motivo = "a base diz o contrario"
+                elif any((x in c["palavras"] and y in par["palavras"]) or (y in c["palavras"] and x in par["palavras"])
+                         for x, y in ((_radical(a), _radical(b)) for a, b in antonimos)):
+                    motivo = "a base diz o contrario"
+            if motivo:
+                achados.append(falha("CONTRADICAO", frase, motivo + ": " + par["texto"][:120],
+                                     "responder com o que a base diz", 88))
+                break
+            fora = (c["proprias"] & pedido) - palavras_base
+            afirma = norma.startswith("sim") or bool(set(tokens(c["texto"])) & _POSSE)
+            if fora and afirma and not c["nega"] and not (c["numeros"] and par is not None):
+                achados.append(falha("CONCORDANCIA-SEM-BASE", frase, "a base nao fala de: " + ", ".join(sorted(fora)),
+                                     "dizer que a informacao nao esta na base", 82))
+                break
+    return achados
+
+
 def v_concordancia(pacote, resposta):
     texto = normalizar(resposta)
     if any(m in texto for m in MARCAS_DISCORDANCIA):
@@ -1046,11 +1194,18 @@ def conferir(pacote, biblioteca=None):
     falhas += v_assunto_fechado(pacote, resposta)
     falhas += v_assunto_fora(pacote, resposta)
     falhas += v_numero_contra_base(pacote, resposta)
+    falhas += [f for f in v_fato_contra_base(pacote, resposta)
+               if not any(x["regra"] == f["regra"] and x["trecho"] == f["trecho"] for x in falhas)]
     corte_rapido = bool(falhas)
     # A biblioteca de erros e consultada nos dois caminhos. Erro
     # conhecido herda o nivel da regra original do registro.
     if biblioteca:
-        falhas += consultar_biblioteca(resposta, biblioteca)
+        for f in consultar_biblioteca(resposta, biblioteca):
+            # parecido com erro antigo nao e erro: se a base sustenta a frase, vira aviso
+            if frase_sustentada(pacote, f["trecho"]):
+                sinais.append(sinal("PARECE-ERRO-ANTIGO", f["trecho"], "a base sustenta a frase; conferida e liberada", 60))
+            else:
+                falhas.append(f)
     nao_sabe = False
     if corte_rapido:
         sinais.append(sinal("CORTE-RAPIDO", resposta[:160],
@@ -1119,6 +1274,9 @@ def conferir(pacote, biblioteca=None):
         "falhas": falhas,
         "sinais": sinais,
         "afirmacoes": afirmacoes,
+        # frases que a base sustenta em assunto, numero e sentido: outro portao
+        # pode usar como prova sem adivinhar qual trecho vale
+        "frases_sustentadas": [] if falhas else [f for f in frases(resposta) if frase_sustentada(pacote, f)],
         "instrucao_refazer": instrucao_refazer,
         "nivel_confianca": confianca,
         "rota": rota if falhas else "nenhuma",

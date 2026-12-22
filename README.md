@@ -2,7 +2,7 @@
 
 # Anti Surto
 
-[![prova semanal](https://img.shields.io/badge/prova%20semanal-ver%20a%20%C3%BAltima-brightgreen)](https://github.com/gazzire/anti-surto/blob/prova-semanal/provas/ULTIMA.md) [![PyPI](https://img.shields.io/pypi/v/anti-surto)](https://pypi.org/project/anti-surto/)
+[![última prova](https://img.shields.io/badge/prova-ver%20a%20%C3%BAltima-brightgreen)](https://github.com/gazzire/anti-surto/blob/prova-semanal/provas/ULTIMA.md) [![PyPI](https://img.shields.io/pypi/v/anti-surto)](https://pypi.org/project/anti-surto/)
 
 Robô guarda de trilho para respostas de inteligência artificial.
 
@@ -10,7 +10,7 @@ Robô guarda de trilho para respostas de inteligência artificial.
 pip install anti-surto
 ```
 
-Toda segunda-feira uma prova datada roda contra o código real e fica publicada neste repositório: [última prova semanal](https://github.com/gazzire/anti-surto/blob/prova-semanal/provas/ULTIMA.md). Se algo quebrar, a prova diz FALHOU em público.
+Os testes rodam a cada mudança no código. Quando o dono dá o start, uma prova datada fica publicada neste repositório: [última prova](https://github.com/gazzire/anti-surto/blob/prova-semanal/provas/ULTIMA.md). Se algo quebrar, a prova diz FALHOU em público.
 
 Surto, na definição do dono: a resposta que não segue o escopo, não segue a ideia e foge do processo. O Anti Surto confere a resposta antes de ela sair. Se a resposta fugiu do trilho combinado, ele segura, aponta onde fugiu, com trecho, regra quebrada e linha do escopo quebrada, e manda refazer dentro do trilho.
 
@@ -23,6 +23,17 @@ Ele cuida só do sentido técnico do surto: a máquina inventa, perde a lógica 
 - O que dispara: a chamada com um pacote de conferência, antes de a resposta sair para o dono.
 - O que faz sozinho: confere o pacote, roda os validadores determinísticos, decompõe a resposta em afirmações, julga cada afirmação contra a base permitida, consulta a biblioteca de erros, fecha o veredito em formato fechado e grava o registro da conferência sem dado pessoal.
 - Limite: ele lê o texto da resposta e o pacote entregue. Pacote errado significa conferir contra o trilho errado, por isso o pacote é visível e corrigível pelo dono. A leitura por palavras pode errar dos dois lados, segurar resposta certa e deixar passar fuga disfarçada. Os casos conhecidos e o conjunto oculto medem esse erro com números e denominador.
+
+## Quanto ele acerta
+
+Medido em 22/12/2026 com 36 respostas comuns de atendimento (hotel, curso e aparelho), escritas depois de fechar o código:
+
+| | Antes | Agora |
+|---|---|---|
+| Respostas certas liberadas | 18 de 18 | 18 de 18 |
+| Respostas erradas barradas | 6 de 18 | 16 de 18 |
+
+Ele compara cada frase com o trecho da base que fala do mesmo assunto: número, número por extenso e "não". Ainda passa resposta errada quando a base usa o mesmo assunto com dois valores na mesma frase, como começo e fim de um curso. Ele confere texto; não executa nem julga código de programa.
 
 ## Como rodar
 
