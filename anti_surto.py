@@ -14,7 +14,7 @@ import unicodedata
 import urllib.request
 from datetime import datetime, timezone
 
-VERSAO = "1.0.2"
+VERSAO = "1.1.0"
 
 # Dados das regras: listas e limiares moram no regras.json ao lado do
 # robo. O codigo guarda os mesmos valores como padrao: sem o arquivo,
